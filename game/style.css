@@ -1,0 +1,133 @@
+/* Tumbleworks — warm workshop look: cream panels, chunky buttons, dark text. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #2b2620;
+  color: #2b2620;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7ead0;
+  padding: 8px 16px;
+  border-bottom: 3px solid #d9b96a;
+}
+.brand { font-size: 24px; font-weight: 900; letter-spacing: 1px; }
+.brand span { font-size: 14px; font-weight: 600; color: #8a6d3b; letter-spacing: 0; }
+.stats span {
+  background: #2b2620;
+  color: #ffe9a8;
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-left: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+#toolbar, #gravity-bar, #scene-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #efe3c2;
+}
+#gravity-bar { background: #e6d5a8; }
+#scene-row { background: #efe3c2; border-bottom: 3px solid #d9b96a; }
+.group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.bar-label { font-weight: 800; font-size: 13px; text-transform: uppercase; color: #6b4a1f; }
+button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  background: #fff8e6;
+  border: 2px solid #c9a86a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  color: #2b2620;
+}
+button:hover { background: #ffe9a8; }
+button.active { background: #ffb63c; border-color: #8a6d00; }
+select, input[type="range"] { font: inherit; }
+select {
+  background: #fff8e6;
+  border: 2px solid #c9a86a;
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+label { font-size: 13px; font-weight: 700; color: #6b4a1f; }
+#gravity-slider { width: 140px; }
+#gravity-label { font-weight: 800; min-width: 52px; }
+#tool-hint { font-size: 13px; color: #6b4a1f; font-style: italic; }
+#mission-hud {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #2b2620;
+  color: #ffe9a8;
+  padding: 8px 16px;
+}
+#mission-status { font-weight: 700; font-size: 14px; white-space: nowrap; }
+#mission-track {
+  flex: 1;
+  height: 14px;
+  background: #4a4238;
+  border-radius: 999px;
+  overflow: hidden;
+}
+#mission-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffb63c, #7ed957);
+  transition: width 0.2s;
+}
+#mission-fill.done { background: #7ed957; }
+#stage { position: relative; width: 1280px; max-width: 100%; margin: 0 auto; }
+#game-canvas {
+  display: block;
+  width: 1280px;
+  max-width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+#drive-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  background: rgba(43, 38, 32, 0.8);
+  color: #ffe9a8;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+#foot {
+  text-align: center;
+  color: #cbb98f;
+  font-size: 13px;
+  padding: 10px 16px 18px;
+}
+
+/* Shot mode (?shot=N): compact bars and a canvas that fits the 1280x800
+   capture, so the whole scene and toolbar are visible in one frame. */
+body.shot-mode #topbar { padding: 4px 12px; }
+body.shot-mode .brand { font-size: 18px; }
+body.shot-mode #toolbar, body.shot-mode #gravity-bar, body.shot-mode #scene-row {
+  padding: 4px 10px;
+  gap: 5px;
+}
+body.shot-mode #toolbar button, body.shot-mode #gravity-bar button, body.shot-mode #scene-row button {
+  padding: 3px 7px;
+  font-size: 12px;
+}
+body.shot-mode #mission-hud { padding: 4px 12px; }
+body.shot-mode #mission-status { font-size: 13px; }
+body.shot-mode #foot, body.shot-mode #drive-hint { display: none; }
+body.shot-mode #stage { display: flex; justify-content: center; }
+body.shot-mode #game-canvas {
+  height: calc(100vh - 196px);
+  width: auto;
+  max-width: 100%;
+}

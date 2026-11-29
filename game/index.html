@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">🧱 TUMBLEWORKS <span>physics sandbox</span></div>
+  <div class="stats"><span id="stat-bodies">Parts: 0</span><span id="stat-fps">FPS: 60</span></div>
+</header>
+
+<div id="toolbar">
+  <div id="tool-bar" class="group" aria-label="Tools"></div>
+  <div class="group">
+    <label>Shape <select id="shape-select"></select></label>
+    <label>Material <select id="material-select"></select></label>
+    <label>Link <select id="link-select"></select></label>
+  </div>
+  <div class="group">
+    <button id="undo-btn" title="Undo (Ctrl+Z)">↩ Undo</button>
+    <button id="pause-btn">⏸ Pause</button>
+    <button id="slow-btn" title="Slow motion">🐢 Slow-mo</button>
+    <button id="sound-btn">🔊 Sound</button>
+    <button id="clear-btn">🗑 Clear</button>
+  </div>
+</div>
+
+<div id="gravity-bar">
+  <span class="bar-label">Gravity</span>
+  <button id="grav-down" title="Gravity down">↓</button>
+  <button id="grav-up" title="Gravity up">↑</button>
+  <button id="grav-left" title="Gravity left">←</button>
+  <button id="grav-right" title="Gravity right">→</button>
+  <input id="gravity-slider" type="range" min="0" max="2.5" step="0.1" value="1">
+  <span id="gravity-label">1.0 G</span>
+  <button id="preset-earth">🌍 Earth</button>
+  <button id="preset-moon">🌙 Moon</button>
+  <button id="preset-jupiter">🪐 Jupiter</button>
+  <button id="preset-space">🚀 Space</button>
+  <span id="tool-hint"></span>
+</div>
+
+<div id="scene-row">
+  <span class="bar-label">Scenes</span>
+  <div id="scene-bar" class="group"></div>
+  <span class="bar-label">Missions</span>
+  <div id="mission-bar" class="group"></div>
+</div>
+
+<div id="mission-hud">
+  <div id="mission-status">Free play — pick a mission or build anything.</div>
+  <div id="mission-track"><div id="mission-fill"></div></div>
+</div>
+
+<main id="stage">
+  <canvas id="game-canvas" width="1280" height="800"></canvas>
+  <div id="drive-hint">🚗 Car scene: hold <b>←</b> <b>→</b> or <b>A</b> <b>D</b> to drive &nbsp;·&nbsp; <b>Ctrl+Z</b> undo &nbsp;·&nbsp; <b>Space</b> pause</div>
+</main>
+
+<footer id="foot">
+  Tumbleworks — an original physics sandbox. Drag parts to throw them, link them with ropes, rods and springs, pin wheels to build vehicles, and blow it all up with a bomb.
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
